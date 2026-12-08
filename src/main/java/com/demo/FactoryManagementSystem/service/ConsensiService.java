@@ -7,7 +7,7 @@ import com.demo.FactoryManagementSystem.repository.ConsensiRepository;
 @Service
 public class ConsensiService {
 
-	private ConsensiRepository repository;
+	private final ConsensiRepository repository;
 	
 	public ConsensiService(ConsensiRepository repository) {
 		this.repository = repository;

@@ -144,7 +144,7 @@ public class Persona {
     }
 
 	public Persona(String nome, String cognome, LocalDate dataNascita, String codiceFiscale, String categoria,
-			Contatti contatto, Accesso accesso, List<Tesseramento> tesseramento, List<Consensi> consenso,
+			Contatti contatto, Accesso accesso, List<Tesseramento> tesseramento,
 			List<Tutela> minore, List<Tutela> tutore) {
 		super();
 		this.nome = nome;

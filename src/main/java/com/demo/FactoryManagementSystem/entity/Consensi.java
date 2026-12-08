@@ -34,7 +34,7 @@ public class Consensi {
     	
     }
 
-	public Consensi(String tipoModulo, Boolean firmato, LocalDate dataFirma, LocalDate dataScadenza, Persona persona) {
+	public Consensi(String tipoModulo, Boolean firmato, LocalDate dataFirma, LocalDate dataScadenza, Tesseramento tesseramento) {
 		super();
 		this.tipoModulo = tipoModulo;
 		this.firmato = firmato;

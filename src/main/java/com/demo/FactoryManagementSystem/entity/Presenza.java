@@ -1,7 +1,7 @@
 package com.demo.FactoryManagementSystem.entity;
 
 import java.time.LocalTime;
-import java.util.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,7 +20,7 @@ public class Presenza {
 	private long idPresenza;
     
     @Column(nullable = false)
-    private Date dataPresenza;
+    private LocalDate dataPresenza;
     
     @Column(nullable = false)
     private LocalTime oraIngresso;
@@ -48,11 +48,11 @@ public class Presenza {
 		this.idPresenza = idPresenza;
 	}
 
-	public Date getDataPresenza() {
+	public LocalDate getDataPresenza() {
 		return dataPresenza;
 	}
 
-	public void setDataPresenza(Date dataPresenza) {
+	public void setDataPresenza(LocalDate dataPresenza) {
 		this.dataPresenza = dataPresenza;
 	}
 
@@ -88,7 +88,7 @@ public class Presenza {
 		this.registrataDa = registrataDa;
 	}
 
-	public Presenza(Date dataPresenza, LocalTime oraIngresso, LocalTime oraUscita, Tesseramento tesseramento,
+	public Presenza(LocalDate dataPresenza, LocalTime oraIngresso, LocalTime oraUscita, Tesseramento tesseramento,
 			Accesso registrataDa) {
 		super();
 		this.dataPresenza = dataPresenza;

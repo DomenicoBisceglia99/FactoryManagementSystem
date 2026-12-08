@@ -7,6 +7,6 @@ import com.demo.FactoryManagementSystem.entity.Persona;
 
 
 @Repository
-public interface PersonaRepository extends JpaRepository<Persona, Integer> {
+public interface PersonaRepository extends JpaRepository<Persona, Long> {
 
 }

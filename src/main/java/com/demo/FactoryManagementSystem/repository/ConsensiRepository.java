@@ -4,6 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.demo.FactoryManagementSystem.entity.Consensi;
 
-public interface ConsensiRepository extends JpaRepository<Consensi, Integer> {
+public interface ConsensiRepository extends JpaRepository<Consensi, Long> {
 
 }

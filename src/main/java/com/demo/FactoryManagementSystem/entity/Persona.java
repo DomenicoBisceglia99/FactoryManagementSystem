@@ -1,14 +1,13 @@
 package com.demo.FactoryManagementSystem.entity;
 
 import java.util.List;
-import java.util.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 
@@ -27,7 +26,7 @@ public class Persona {
 	private String cognome;
 	
     @Column(nullable = false)
-	private Date dataNascita;
+	private LocalDate dataNascita;
 	
     @Column(nullable = false, unique  =true)
 	private String codiceFiscale;
@@ -44,8 +43,6 @@ public class Persona {
     @OneToMany(mappedBy="persona")
     private List<Tesseramento> tesseramento;
     
-    @OneToMany(mappedBy="persona")
-    private List<Consensi> consenso;
     
     @OneToMany(mappedBy="minore")
     private List<Tutela> minore;
@@ -77,11 +74,11 @@ public class Persona {
 		this.cognome = cognome;
 	}
 
-	public Date getDataNascita() {
+	public LocalDate getDataNascita() {
 		return dataNascita;
 	}
 
-	public void setDataNascita(Date dataNascita) {
+	public void setDataNascita(LocalDate dataNascita) {
 		this.dataNascita = dataNascita;
 	}
 
@@ -125,13 +122,6 @@ public class Persona {
 		this.tesseramento = tesseramento;
 	}
 
-	public List<Consensi> getConsenso() {
-		return consenso;
-	}
-
-	public void setConsenso(List<Consensi> consenso) {
-		this.consenso = consenso;
-	}
 
 	public List<Tutela> getMinore() {
 		return minore;
@@ -153,7 +143,7 @@ public class Persona {
     	
     }
 
-	public Persona(String nome, String cognome, Date dataNascita, String codiceFiscale, String categoria,
+	public Persona(String nome, String cognome, LocalDate dataNascita, String codiceFiscale, String categoria,
 			Contatti contatto, Accesso accesso, List<Tesseramento> tesseramento, List<Consensi> consenso,
 			List<Tutela> minore, List<Tutela> tutore) {
 		super();
@@ -165,7 +155,6 @@ public class Persona {
 		this.contatto = contatto;
 		this.accesso = accesso;
 		this.tesseramento = tesseramento;
-		this.consenso = consenso;
 		this.minore = minore;
 		this.tutore = tutore;
 	}

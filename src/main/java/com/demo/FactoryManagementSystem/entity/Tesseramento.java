@@ -1,6 +1,6 @@
 package com.demo.FactoryManagementSystem.entity;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -21,17 +21,20 @@ public class Tesseramento {
     private long idTesseramento;
     
     @Column(nullable = false)
-    private Date dataTesseramento;
+    private LocalDate dataTesseramento;
     
     @Column(nullable = false)
-    private Date dataScadenza;
+    private LocalDate dataScadenza;
 	
     @ManyToOne
     @JoinColumn(name = "id_persona", nullable = false)
     private Persona persona;
     
-    @OneToMany(mappedBy="tessera")
+    @OneToMany(mappedBy="tesseramento")
     private List<Presenza> presenza;
+    
+    @OneToMany(mappedBy="tesseramento")
+    private List<Consensi> consenso;
     
     public Tesseramento() {
     	
@@ -41,23 +44,39 @@ public class Tesseramento {
 		return idTesseramento;
 	}
 
+	public List<Presenza> getPresenza() {
+		return presenza;
+	}
+
+	public void setPresenza(List<Presenza> presenza) {
+		this.presenza = presenza;
+	}
+
+	public List<Consensi> getConsenso() {
+		return consenso;
+	}
+
+	public void setConsenso(List<Consensi> consenso) {
+		this.consenso = consenso;
+	}
+
 	public void setIdTesseramento(long idTesseramento) {
 		this.idTesseramento = idTesseramento;
 	}
 
-	public Date getDataTesseramento() {
+	public LocalDate getDataTesseramento() {
 		return dataTesseramento;
 	}
 
-	public void setDataTesseramento(Date dataTesseramento) {
+	public void setDataTesseramento(LocalDate dataTesseramento) {
 		this.dataTesseramento = dataTesseramento;
 	}
 
-	public Date getDataScadenza() {
+	public LocalDate getDataScadenza() {
 		return dataScadenza;
 	}
 
-	public void setDataScadenza(Date dataScadenza) {
+	public void setDataScadenza(LocalDate dataScadenza) {
 		this.dataScadenza = dataScadenza;
 	}
 
@@ -69,11 +88,12 @@ public class Tesseramento {
 		this.persona = persona;
 	}
 
-	public Tesseramento(Date dataTesseramento, Date dataScadenza, Persona persona) {
+	public Tesseramento(LocalDate dataTesseramento, LocalDate dataScadenza, Persona persona, List<Consensi> consenso) {
 		super();
 		this.dataTesseramento = dataTesseramento;
 		this.dataScadenza = dataScadenza;
 		this.persona = persona;
+		this.consenso = consenso;
 	}
     
     

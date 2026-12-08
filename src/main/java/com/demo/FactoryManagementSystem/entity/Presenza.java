@@ -33,7 +33,7 @@ public class Presenza {
     private Tesseramento tesseramento;
 	
     @ManyToOne
-    @JoinColumn(name = "id_accesso", nullable = false)
+    @JoinColumn(name = "registrata_da", nullable = false)
     private Accesso registrataDa;
     
     public Presenza() {

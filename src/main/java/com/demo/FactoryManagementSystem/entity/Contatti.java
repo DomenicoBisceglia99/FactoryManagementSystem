@@ -26,7 +26,7 @@ public class Contatti {
     private String indirizzo;
     
     @OneToOne
-    @JoinColumn(name = "id_persona")
+    @JoinColumn(name = "id_persona", nullable=false)
     private Persona persona;
 
 	public long getIdContatto() {

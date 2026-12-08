@@ -1,6 +1,6 @@
 package com.demo.FactoryManagementSystem.entity;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,25 +22,25 @@ public class Consensi {
     
     private Boolean firmato;
     
-    private Date dataFirma;
+    private LocalDate dataFirma;
     
-    private Date dataScadenza;
+    private LocalDate dataScadenza;
     
     @ManyToOne
-    @JoinColumn(name = "id_persona", nullable = false)
-    private Persona persona;
+    @JoinColumn(name = "id_tesseramento", nullable = false)
+    private Tesseramento tesseramento;
     
     public Consensi() {
     	
     }
 
-	public Consensi(String tipoModulo, Boolean firmato, Date dataFirma, Date dataScadenza, Persona persona) {
+	public Consensi(String tipoModulo, Boolean firmato, LocalDate dataFirma, LocalDate dataScadenza, Persona persona) {
 		super();
 		this.tipoModulo = tipoModulo;
 		this.firmato = firmato;
 		this.dataFirma = dataFirma;
 		this.dataScadenza = dataScadenza;
-		this.persona = persona;
+		this.tesseramento = tesseramento;
 	}
 
 	public long getIdConsenso() {
@@ -67,28 +67,28 @@ public class Consensi {
 		this.firmato = firmato;
 	}
 
-	public Date getDataFirma() {
+	public LocalDate getDataFirma() {
 		return dataFirma;
 	}
 
-	public void setDataFirma(Date dataFirma) {
+	public void setDataFirma(LocalDate dataFirma) {
 		this.dataFirma = dataFirma;
 	}
 
-	public Date getDataScadenza() {
+	public LocalDate getDataScadenza() {
 		return dataScadenza;
 	}
 
-	public void setDataScadenza(Date dataScadenza) {
+	public void setDataScadenza(LocalDate dataScadenza) {
 		this.dataScadenza = dataScadenza;
 	}
 
-	public Persona getPersona() {
-		return persona;
+	public Tesseramento getTesseramento() {
+		return tesseramento;
 	}
 
-	public void setPersona(Persona persona) {
-		this.persona = persona;
+	public void setTesseramento(Tesseramento tesseramento) {
+		this.tesseramento = tesseramento;
 	}
     
     

@@ -33,4 +33,12 @@ public class PersonaService {
 		repository.deleteById(id);
 	}
 	
+	public void findByCodiceFiscale(String codiceFiscale) {
+		repository.findByCodiceFiscale(codiceFiscale);
+	}
+	
+	public void findByCategoria(String categoria) {
+		repository.findByCategoria(categoria);
+	}
+	
 }

@@ -1,5 +1,6 @@
 package com.demo.FactoryManagementSystem.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -31,6 +32,16 @@ public class TesseramentoService {
 	
 	public void deleteById(Long id) {
 		repository.deleteById(id);
+	}
+	
+	public boolean isTesserato(Long idPersona) {
+		LocalDate dataScadenza = repository.findById(idPersona)
+				.map(Tesseramento::getDataScadenza)
+				.orElse(null);
+		if(dataScadenza.isAfter(LocalDate.now())) {
+			return true;
+		}
+		return false;
 	}
 	
 }
